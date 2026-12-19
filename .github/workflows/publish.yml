@@ -50,4 +50,9 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
+        # Release notes come from the annotated tag message: git tag -a vX.Y.Z -m "…".
+        run: |
+          # checkout leaves a lightweight tag; fetch the annotated one to read its message.
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --notes-from-tag \
+            --title "naturgy-cli ${GITHUB_REF_NAME#v}"
