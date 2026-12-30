@@ -30,6 +30,7 @@ browser is needed at runtime. Its JSON output is meant for scripts and coding ag
 | `naturgy battery evolution` | Monthly evolution of the virtual battery balance | ✅ |
 | `naturgy battery assignments` | Balance assigned per supply point | ✅ |
 | `naturgy invoices claim` | File a bill review (**sends a claim**, after confirmation) | ✅ |
+| `naturgy mcp` | Read-only stdio MCP server for AI agents (optional `[mcp]` extra) | ✅ |
 
 Everything is read-only except `naturgy invoices claim`.
 
@@ -351,6 +352,21 @@ Signing in stays manual, by design: run `naturgy auth login` yourself, and the a
 session until it expires (exit code 3). Granting the agent permission to run `naturgy` is fine;
 granting it `naturgy invoices claim` is not.
 
+### MCP server
+
+If your agent supports MCP (Claude Desktop, Claude Code, Cursor, etc.), install the optional
+`[mcp]` extra and run the read-only stdio server instead of shell commands:
+
+```bash
+uv tool install 'naturgy-cli[mcp]'
+naturgy mcp    # or: naturgy-mcp
+```
+
+It exposes all 13 read-only queries (`me`, `supplies`, `consumption`, `readings`, `debt`, `cases`,
+`invoices list/show`, `battery *`, and `auth status`) and never exposes `invoices claim`,
+`invoices download`, `auth login`, or `--raw`. See [`docs/mcp.md`](docs/mcp.md) for client
+configuration and the full tool list.
+
 ## Errors and exit codes
 
 Errors go to stderr as JSON:
@@ -424,6 +440,7 @@ sends a claim, never stores the password and never prints a token. The file is g
 ```
 src/naturgy/
   cli.py          Typer app: commands and exit codes
+  mcp.py          read-only stdio MCP server (optional [mcp] extra)
   auth.py         sign-in, status, logout, browser token import
   client.py       OmegaClient: headers, pacing, error mapping, WAF detection
   api.py          read operations, battery, normalization, PDFs and claims

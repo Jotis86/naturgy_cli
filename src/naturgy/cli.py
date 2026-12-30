@@ -558,5 +558,14 @@ def auth_import(
     _emit(lambda: auth.import_tokens(_store(ctx), path.expanduser()))
 
 
+@app.command()
+def mcp(ctx: typer.Context) -> None:
+    """Read-only stdio MCP server for AI agents (requires the [mcp] extra)."""
+    from . import mcp as mcp_mod
+
+    state: State = ctx.obj
+    mcp_mod.main(tokens_path=state.tokens_path, language=state.language)
+
+
 def main() -> None:
     app()
