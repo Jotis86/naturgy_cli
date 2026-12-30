@@ -1,6 +1,6 @@
 [project]
 name = "naturgy-cli"
-version = "0.1.1"
+version = "0.2.0"
 description = "JSON-first CLI for your own Naturgy España (Omega) account"
 readme = "README.md"
 license = "MIT"
