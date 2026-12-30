@@ -16,8 +16,9 @@ from naturgy.cli import app
 
 SKILL = Path(__file__).resolve().parents[1] / "skills" / "naturgy" / "SKILL.md"
 
-# Commands the skill must never invoke on its own, so it may leave them undocumented.
-AGENT_FORBIDDEN = {"auth login", "auth logout", "auth import"}
+# Commands the skill must never invoke on its own, so it may leave them undocumented:
+# auth commands prompt for credentials or mutate the session, and `mcp` blocks reading stdio.
+AGENT_FORBIDDEN = {"auth login", "auth logout", "auth import", "mcp"}
 
 INVOCATION = re.compile(r"\bnaturgy ((?:[a-z][a-z0-9-]*)(?: [a-z][a-z0-9-]*)*)")
 

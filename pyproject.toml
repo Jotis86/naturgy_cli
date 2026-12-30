@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Naturgy CLI contributors" }]
-keywords = ["naturgy", "naturgy-espana", "omega", "luz", "gas", "cli", "json"]
+keywords = ["naturgy", "naturgy-espana", "omega", "luz", "gas", "cli", "json", "mcp"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -34,8 +34,12 @@ Source = "https://github.com/Jotis86/naturgy_cli"
 Issues = "https://github.com/Jotis86/naturgy_cli/issues"
 Security = "https://github.com/Jotis86/naturgy_cli/security/advisories/new"
 
+[project.optional-dependencies]
+mcp = ["mcp>=1.0"]
+
 [project.scripts]
 naturgy = "naturgy.cli:main"
+naturgy-mcp = "naturgy.mcp:main"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.14.0"]

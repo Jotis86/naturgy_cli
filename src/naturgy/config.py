@@ -35,6 +35,8 @@ CLAIM_MAX_ATTACHMENT_BYTES = 2 * 1024 * 1024
 CLAIM_MAX_TOTAL_ATTACHMENT_BYTES = 10 * 1024 * 1024
 CLAIM_ATTACHMENT_SUFFIXES = (".png", ".jpg", ".jpeg", ".pdf")
 
+MCP_INSTALL = "uv tool install 'naturgy-cli[mcp]'"
+
 
 def default_tokens_path() -> Path:
     """--tokens, then $NATURGY_TOKENS_FILE, then an existing session, then a checkout, then ~/.config.
